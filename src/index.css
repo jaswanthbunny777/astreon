@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --astreon-gold: #d4af37;
+    --astreon-gold-light: #f6e2a2;
+    --astreon-champagne: #e8d5b5;
+    --astreon-silver: #d8dde6;
+    --astreon-obsidian: #050507;
+    --astreon-charcoal: #0c0c11;
+  }
+
+  html {
+    background-color: #050507;
+    color: #f5efe6;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #050507;
+  }
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+.font-ui {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Metallic gold text gradient */
+.text-gold-metallic {
+  background: linear-gradient(
+    125deg,
+    #b68b2c 0%,
+    #f9e7a9 28%,
+    #d4af37 52%,
+    #fff4cc 75%,
+    #a87e22 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crisp obsidian border + deep shadow behind gold text over bright backgrounds */
+.text-gold-outlined {
+  filter: drop-shadow(1px 0 0 rgba(5, 5, 8, 0.96))
+    drop-shadow(-1px 0 0 rgba(5, 5, 8, 0.96))
+    drop-shadow(0 1px 0 rgba(5, 5, 8, 0.96))
+    drop-shadow(0 -1px 0 rgba(5, 5, 8, 0.96))
+    drop-shadow(0 3px 12px rgba(0, 0, 0, 0.95));
+}
+
+.text-gold-outlined-hero {
+  filter: drop-shadow(1.5px 0 0 rgba(5, 5, 8, 0.98))
+    drop-shadow(-1.5px 0 0 rgba(5, 5, 8, 0.98))
+    drop-shadow(0 1.5px 0 rgba(5, 5, 8, 0.98))
+    drop-shadow(0 -1.5px 0 rgba(5, 5, 8, 0.98))
+    drop-shadow(0 5px 20px rgba(0, 0, 0, 0.96));
+}
+
+/* Crisp dark border + shadow for light text over bright animated jewellery */
+.text-light-outlined {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px rgba(5, 5, 8, 0.92);
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.98),
+    0 0 22px rgba(5, 5, 8, 0.85);
+}
+
+/* Soft borderless radial halo behind floating section headers */
+.text-backdrop-scrim {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 5, 8, 0.72) 0%,
+    rgba(5, 5, 8, 0.44) 54%,
+    transparent 78%
+  );
+}
+
+.text-silver-metallic {
+  background: linear-gradient(125deg, #9ca3af 0%, #f8fafc 45%, #cbd5e1 75%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Luxury surface glass */
+.luxury-glass {
+  background: linear-gradient(145deg, rgba(16, 15, 22, 0.64), rgba(9, 9, 14, 0.74));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.luxury-glass-soft {
+  background: linear-gradient(145deg, rgba(14, 14, 20, 0.52), rgba(7, 7, 11, 0.64));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Subtle diamond & gold shimmer animations */
+@keyframes astreonShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes astreonFloatParticle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0) scale(1.35);
+    opacity: 0.85;
+  }
+}
+
+@keyframes astreonDiamondTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: astreonShimmerSweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-particle {
+  animation: astreonFloatParticle 6.5s ease-in-out infinite;
+}
+
+.animate-diamond-twinkle {
+  animation: astreonDiamondTwinkle 4.2s ease-in-out infinite;
+}
+
+/* Custom slim luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9a7926, #d4af37, #7a5f1a);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d4af37, #f8e5a0, #b88f28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer-sweep,
+  .animate-float-particle,
+  .animate-diamond-twinkle {
+    animation: none !important;
+  }
+}
