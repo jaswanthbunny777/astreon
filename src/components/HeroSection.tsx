@@ -17,6 +17,15 @@ const PARTICLES = [
   { top: '52%', left: '26%', delay: '2.8s', size: 5 },
 ];
 
+const TITLE_SPARKLES = [
+  { top: '8%', left: '6%', size: 14, delay: '0s' },
+  { top: '18%', left: '34%', size: 11, delay: '0.9s' },
+  { top: '6%', left: '64%', size: 15, delay: '1.6s' },
+  { top: '24%', left: '92%', size: 12, delay: '0.4s' },
+  { top: '76%', left: '18%', size: 11, delay: '2.1s' },
+  { top: '78%', left: '78%', size: 13, delay: '1.2s' },
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreCollections,
   onShopNow,
@@ -70,9 +79,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
           </div>
 
-          <h1 className="hero-stagger font-editorial text-5xl font-semibold tracking-[0.22em] text-gold-metallic text-gold-outlined-hero sm:text-7xl lg:text-8xl">
-            ASTREON
-          </h1>
+          <div className="hero-stagger relative inline-block">
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-6 -inset-y-3">
+              {TITLE_SPARKLES.map((s, idx) => (
+                <span
+                  key={idx}
+                  className="sparkle-star animate-star-glint absolute"
+                  style={{
+                    top: s.top,
+                    left: s.left,
+                    width: `${s.size}px`,
+                    height: `${s.size}px`,
+                    animationDelay: s.delay,
+                  }}
+                />
+              ))}
+            </div>
+            <h1 className="font-editorial relative text-5xl font-semibold tracking-[0.22em] text-gold-metallic text-gold-outlined-hero sm:text-7xl lg:text-8xl">
+              ASTREON
+            </h1>
+          </div>
 
           <p className="hero-stagger font-cormorant text-light-outlined mt-3 text-lg font-semibold tracking-[0.42em] text-[#FFF9EE] sm:text-2xl">
             A LEGACY OF BRILLIANCE
